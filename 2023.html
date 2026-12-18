@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>143km — 2023</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+</head>
+<body>
+  <a class="logo" href="index.html"><img src="143small.png" alt="143km"></a>
+
+  <nav>
+    <a href="2022.html">2022</a>
+    <a href="2023.html" class="on">2023</a>
+    <a href="2024.html">2024</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <p>2022년에 진행되었던 143km는 저항의 의미로 우리가 여기 있음을 드러내는 것을 목적으로 하였다면 2023년의 143km는 취지를 함께하는 프로젝트의 연대를 통해 이동과 공간 점유를 병행하면서 진행하였다. 공간 점유를 통해 영상을 집중해서 관람할 수 있는 환경을 제공함과 동시에 143km가 기존에 진행하였던 이동식 스크리닝으로 작가의 영상을 홍보함으로써 관객이 다시 공간을 찾는 순환적 구조를 만들고자 하였다.</p>
+      <p>9월 5일부터 9일까지 5일간 서울 용산구 우사단로 42에서 진행되었던 OUR WEEK는 커머셜 갤러리, 프로젝트 스페이스, 콜렉티브 및 아트 플랫폼까지 주류와 비주류, 장르와 분야의 경계를 허물고 한 자리에 모아 서울의 아트씬을 조명하고자 했던 실험적 페스티벌이었다. 그 페스티벌과 연계해 143km의 기획자 포함 44명 참여 작가의 영상을 건물 2층에 위치한 스크리닝 존에서 상영하였다.</p>
+      <p>OUR WEEK의 페스티벌을 함께하면서 143km 본연의 프로젝트인 이동식 스크리닝은 LED 스크린 트럭을 이용하여 코엑스에서 시작 이태원을 거쳐 삼청동으로 향하는 루트로 9월 7일 하루 진행하였다.</p>
+    </div>
+
+    <p class="label">Participants</p>
+    <ul id="names" class="names"></ul>
+
+    <div class="credit">
+      <p class="label">2023 143km team</p>
+      <p>Judan Lee, Younghae Chang, Myungwoo Jung, Wookyung Chun, Seungho Jo, Danny Choi</p>
+      <p class="sponsor">Sponsored by CAVA, shampoo</p>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+    <h2 class="section">OUR WEEK</h2>
+    <div id="gallery" class="grid"></div>
+  </main>
+
+  <footer>Copyright(C)2024 143km All Rights Reserved.</footer>
+
+  <script>
+  /* ───────────── 여기만 고치면 됨 ─────────────
+     venues  : 맨 앞에 나오는 공간·스폰서 사진  ["설명", "사진 경로"]
+     works   : 참여자 한 명 = 한 줄  ["이름", "사진 경로"]  (사진 없으면 "")
+     gallery : OUR WEEK 사진 경로 목록                    */
+  window.PAGE = {
+    venues: [
+      ["CAVA", "img/1/2023_3.JPG"],
+      ["shampoo", "img/1/2023_1.JPG"],
+    ],
+    works: [
+      ["Alicia Wysocka", "img/1/2023.JPG"],
+      ["Chae Yu", "img/1/2023_35.jpg"],
+      ["Danny Choi", "img/1/2023_24.JPG"],
+      ["Dimension Émotionnelle", "img/1/2023_26.JPG"],
+      ["Dog Lily", "img/1/2023_36.jpg"],
+      ["Eun Jae Pil", "img/1/2023_27.JPG"],
+      ["Heesoo Cho", "img/1/2023_32.JPG"],
+      ["Hiiona Choi", "img/1/2023_25.JPG"],
+      ["Hyera Choi", "img/1/2023_28.JPG"],
+      ["Imzizi", "img/1/2023_10.JPG"],
+      ["Jasper Spicero", "img/1/2023_37.jpg"],
+      ["Jihye Rhee", "img/1/2023_38.jpg"],
+      ["JINSIK MOON, JUNGHUN LEE, YANGHO SHIN, JUNGMIN LEE", "img/1/2023_39.jpg"],
+      ["Jiwon Choi", "img/1/2023_40.jpg"],
+      ["Judan Yi, Yiyoung, Junyoung Lee", "img/1/2023_41.jpg"],
+      ["Jung Soonyoung", "img/1/2023_42.jpg"],
+      ["KI Yelim, PARK Soyun, JUNG Inwoo", "img/1/2023_12.JPG"],
+      ["Kwak Seoyoung", "img/1/2023_9.JPG"],
+      ["Kyulim Kim", "img/1/2023_31.JPG"],
+      ["Kyungeun Son", "img/1/2023_4.JPG"],
+      ["Lee Tomyeong", "img/1/2023_43.jpg"],
+      ["Liza Houben", "img/1/2023_44.jpg"],
+      ["Mina Yee", "img/1/2023_45.jpg"],
+      ["Minki Hong", "img/1/2023_46.jpg"],
+      ["Moon Boram", "img/1/2023_6.JPG"],
+      ["Nathaniel Kochan", "img/1/2023_16.JPG"],
+      ["Nicoilas Boone", "img/1/2023_15.JPG"],
+      ["othermayforgetyou butnoti with Danny Choi", ""],
+      ["Sehyoung Lee", "img/1/2023_47.jpg"],
+      ["Seokgeun Yoo", "img/1/2023_29.JPG"],
+      ["Sima Kim,Beuroock", "img/1/2023_21.JPG"],
+      ["Sohn Hyeju", "img/1/2023_48.jpg"],
+      ["Soma Kim", "img/1/2023_20.JPG"],
+      ["Sora Park", "img/1/2023_49.jpg"],
+      ["Sue Oh", ""],
+      ["SyeyoungPark", "img/1/2023_50.jpg"],
+      ["Unknown Kim", "img/1/2023_5.JPG"],
+      ["Unknown Kim & Hands Kim (Qooteq)", "img/1/2023_22.JPG"],
+      ["Wookyung Chun", "img/1/2023_34.JPG"],
+      ["Yunhwa Yang", "img/1/2023_51.jpg"],
+      ["Yeoreum JEONG", "img/1/2023_52.jpg"],
+      ["Younghae Chang", "img/1/2023_53.jpg"],
+    ],
+    gallery: [
+        "img/1/1/our.JPG",
+        "img/1/1/our_2.JPG",
+        "img/1/1/our_3.JPG",
+        "img/1/1/our_4.JPG",
+        "img/1/1/our_5.JPG",
+        "img/1/1/our_6.JPG",
+        "img/1/1/our_7.JPG",
+        "img/1/1/our_8.JPG",
+        "img/1/1/our_9.JPG",
+        "img/1/1/our_10.JPG",
+        "img/1/1/our_11.JPG",
+        "img/1/1/our_12.JPG",
+        "img/1/1/our_13.JPG",
+        "img/1/1/our_14.JPG",
+        "img/1/1/our_15.JPG",
+        "img/1/1/our_16.JPG",
+        "img/1/1/our_17.JPG",
+        "img/1/1/our_18.JPG",
+        "img/1/1/our_19.JPG",
+        "img/1/1/our_20.JPG",
+        "img/1/1/our_21.JPG",
+        "img/1/1/our_22.JPG",
+        "img/1/1/our_23.JPG",
+        "img/1/1/our_24.JPG",
+        "img/1/1/our_25.JPG",
+        "img/1/1/our_26.JPG",
+        "img/1/1/our_27.JPG",
+        "img/1/1/our_28.JPG",
+        "img/1/1/our_29.JPG",
+        "img/1/1/our_30.JPG",
+        "img/1/1/our_31.JPG",
+        "img/1/1/our_32.JPG",
+        "img/1/1/our_33.JPG",
+        "img/1/1/our_34.JPG",
+        "img/1/1/our_35.JPG",
+        "img/1/1/our_36.JPG",
+        "img/1/1/our_37.JPG",
+        "img/1/1/our_38.JPG",
+        "img/1/1/our_39.JPG",
+        "img/1/1/our_40.JPG",
+        "img/1/1/our_41.JPG",
+        "img/1/1/our_42.JPG",
+        "img/1/1/our_43.JPG",
+        "img/1/1/our_44.JPG"
+    ]
+  };
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

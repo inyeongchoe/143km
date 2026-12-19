@@ -71,7 +71,7 @@ main { max-width: 1040px; margin: 0 auto; }
 .grid img { width: 100%; height: auto; display: block; background: #111; }
 .grid figcaption { font-size: 12px; margin-top: 8px; }
 .grid figure:target figcaption { color: var(--accent); }
-.grid figure:target img { outline: 2px solid var(--accent); outline-offset: 3px; }
+.grid figure:target img { box-shadow: 0 0 0 2px var(--accent); }
 
 h2.section { font-size: 18px; margin: 80px 0 24px; color: var(--accent); }
 

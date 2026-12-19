@@ -51,7 +51,10 @@
     pv.alt = '';
     document.body.appendChild(pv);
 
+    var last = null;
     function place(e) {
+      if (e) last = e; else e = last;
+      if (!e) return;
       var w = pv.offsetWidth, h = pv.offsetHeight, gap = 24;
       var x = e.clientX + gap, y = e.clientY + gap;
       if (x + w > window.innerWidth - 10) x = e.clientX - w - gap;
@@ -68,6 +71,7 @@
       a.addEventListener('mousemove', place);
       a.addEventListener('mouseleave', function () { pv.classList.remove('show'); });
     });
+    pv.addEventListener('load', function () { place(); });
   }
 
   var gallery = document.getElementById('gallery');

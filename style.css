@@ -101,8 +101,20 @@ body.home .logo { margin: 0; width: min(320px, 60vw); }
 /* 사진 호버 시 확대 (마우스 있는 기기에서만) */
 @media (hover: hover) {
   .grid figure { position: relative; }
-  .grid img { transition: transform .25s ease; cursor: zoom-in; }
+  .grid img { transition: transform .25s ease; }
   .grid figure:hover { z-index: 20; }
   .grid img:hover { transform: scale(2); box-shadow: 0 0 0 2px var(--accent), 0 10px 40px rgba(0,0,0,.8); }
 }
 body { overflow-x: hidden; }
+
+/* 사진 크게 보기 */
+.grid img { cursor: zoom-in; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,.92);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px; cursor: zoom-out;
+}
+.lightbox.show { display: flex; }
+.lightbox img { max-width: 100%; max-height: 82vh; object-fit: contain; box-shadow: 0 0 0 2px var(--accent); }
+.lightbox p { margin-top: 14px; font-size: 13px; color: var(--accent); }

@@ -59,4 +59,22 @@
       img.style.transformOrigin = x + ' ' + y;
     });
   });
+
+  /* 사진을 누르면 화면 가득 크게 보기 (폰에서 특히), 아무 데나 누르면 닫힘 */
+  var lb = document.createElement('div');
+  lb.className = 'lightbox';
+  lb.innerHTML = '<img alt=""><p></p>';
+  document.body.appendChild(lb);
+  var lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p');
+  function closeLb() { lb.classList.remove('show'); document.body.style.overflow = ''; }
+  document.querySelectorAll('.grid img').forEach(function (img) {
+    img.addEventListener('click', function () {
+      lbImg.src = img.src;
+      lbCap.textContent = img.alt || '';
+      lb.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
 })();

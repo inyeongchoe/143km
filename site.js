@@ -35,6 +35,7 @@
       var a = document.createElement('a');
       a.href = '#' + id;
       a.textContent = name;
+      a.dataset.src = src;
       li.appendChild(a);
       grid.appendChild(figure(src, name, id));
     } else {
@@ -42,6 +43,32 @@
     }
     names.appendChild(li);
   });
+
+  /* 이름에 마우스를 올리면 사진을 크게 보여줌 (마우스 있는 기기에서만) */
+  if (window.matchMedia('(hover: hover)').matches) {
+    var pv = document.createElement('img');
+    pv.className = 'hover-preview';
+    pv.alt = '';
+    document.body.appendChild(pv);
+
+    function place(e) {
+      var w = pv.offsetWidth, h = pv.offsetHeight, gap = 24;
+      var x = e.clientX + gap, y = e.clientY + gap;
+      if (x + w > window.innerWidth - 10) x = e.clientX - w - gap;
+      if (y + h > window.innerHeight - 10) y = window.innerHeight - h - 10;
+      pv.style.left = Math.max(10, x) + 'px';
+      pv.style.top = Math.max(10, y) + 'px';
+    }
+    names.querySelectorAll('a[data-src]').forEach(function (a) {
+      a.addEventListener('mouseenter', function (e) {
+        pv.src = a.dataset.src;
+        pv.classList.add('show');
+        place(e);
+      });
+      a.addEventListener('mousemove', place);
+      a.addEventListener('mouseleave', function () { pv.classList.remove('show'); });
+    });
+  }
 
   var gallery = document.getElementById('gallery');
   if (gallery) {

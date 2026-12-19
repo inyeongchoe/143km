@@ -97,3 +97,12 @@ body.home {
   display: flex; align-items: center; justify-content: center;
 }
 body.home .logo { margin: 0; width: min(320px, 60vw); }
+
+/* 이름 호버 시 큰 사진 */
+.hover-preview {
+  position: fixed; z-index: 50; pointer-events: none;
+  max-width: min(520px, 45vw); max-height: 70vh;
+  border: 2px solid var(--accent); background: #111;
+  opacity: 0; transition: opacity .12s;
+}
+.hover-preview.show { opacity: 1; }

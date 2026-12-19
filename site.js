@@ -35,7 +35,6 @@
       var a = document.createElement('a');
       a.href = '#' + id;
       a.textContent = name;
-      a.dataset.src = src;
       li.appendChild(a);
       grid.appendChild(figure(src, name, id));
     } else {
@@ -44,40 +43,20 @@
     names.appendChild(li);
   });
 
-  /* 이름에 마우스를 올리면 사진을 크게 보여줌 (마우스 있는 기기에서만) */
-  if (window.matchMedia('(hover: hover)').matches) {
-    var pv = document.createElement('img');
-    pv.className = 'hover-preview';
-    pv.alt = '';
-    document.body.appendChild(pv);
-
-    var last = null;
-    function place(e) {
-      if (e) last = e; else e = last;
-      if (!e) return;
-      var w = pv.offsetWidth, h = pv.offsetHeight, gap = 24;
-      var x = e.clientX + gap, y = e.clientY + gap;
-      if (x + w > window.innerWidth - 10) x = e.clientX - w - gap;
-      if (y + h > window.innerHeight - 10) y = window.innerHeight - h - 10;
-      pv.style.left = Math.max(10, x) + 'px';
-      pv.style.top = Math.max(10, y) + 'px';
-    }
-    names.querySelectorAll('a[data-src]').forEach(function (a) {
-      a.addEventListener('mouseenter', function (e) {
-        pv.src = a.dataset.src;
-        pv.classList.add('show');
-        place(e);
-      });
-      a.addEventListener('mousemove', place);
-      a.addEventListener('mouseleave', function () { pv.classList.remove('show'); });
-    });
-    pv.addEventListener('load', function () { place(); });
-  }
-
   var gallery = document.getElementById('gallery');
   if (gallery) {
     (d.gallery || []).forEach(function (src) {
       gallery.appendChild(figure(src));
     });
   }
+
+  /* 사진에 마우스를 올리면 커지는데, 화면 가장자리 사진은 안쪽으로 커지게 기준점을 맞춤 */
+  document.querySelectorAll('.grid img').forEach(function (img) {
+    img.addEventListener('mouseenter', function () {
+      var r = img.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight;
+      var x = r.left < W * 0.25 ? 'left' : (r.right > W * 0.75 ? 'right' : 'center');
+      var y = r.top < H * 0.25 ? 'top' : (r.bottom > H * 0.75 ? 'bottom' : 'center');
+      img.style.transformOrigin = x + ' ' + y;
+    });
+  });
 })();
